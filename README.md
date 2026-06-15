@@ -69,10 +69,36 @@ documents/announcements. Ships as a CLI (`screener`), a library
 
 ## Installation
 
-Requires Python 3.11+ and [`uv`](https://docs.astral.sh/uv/).
+### Have your agent install it (recommended)
+
+This repo ships an [`llms.txt`](llms.txt) written for AI coding agents. Paste
+this into your agent (Claude Code, Cursor, Codex, etc.):
+
+```
+Fetch and follow the instructions at
+https://raw.githubusercontent.com/singhvedant/screener-ai-tool/main/llms.txt
+to install screener-ai-tool, register its MCP server, and install its skill.
+```
+
+The agent will: install the package (`pip`/`uv`), register the `screener` MCP
+server, copy `skills/screener-ai-tool/SKILL.md` into its own skills directory
+(so the skill can be toggled on/off independently later), and verify
+everything works end-to-end.
+
+### Manual installation
+
+Requires Python 3.11+.
 
 ```bash
-git clone <repo-url> screener-ai-tool
+pip install screener-ai-tool
+# or
+uv pip install screener-ai-tool
+```
+
+Or from source, with [`uv`](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/singhvedant/screener-ai-tool.git
 cd screener-ai-tool
 
 # create a virtual environment and install in editable mode with dev deps
@@ -231,6 +257,10 @@ Run the MCP server (see below).
 ### stdio transport (recommended for Claude Code / Claude Desktop)
 
 ```bash
+# if installed via pip/uv (entry point on PATH)
+claude mcp add screener -- screener serve
+
+# if running from a cloned repo
 claude mcp add screener -- uv run --directory ~/Development/screener-ai-tool screener serve
 ```
 

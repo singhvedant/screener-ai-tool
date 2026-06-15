@@ -5,6 +5,20 @@ description = "Async screener.in scraper with MCP server and CLI for NSE/BSE sto
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
+authors = [
+    { name = "Vedant Singh" },
+]
+keywords = ["screener.in", "nse", "bse", "stocks", "mcp", "llm", "finance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
 dependencies = [
     "httpx>=0.27",
     "pydantic>=2.7",
@@ -25,6 +39,11 @@ dev = [
     "respx>=0.21",
     "pytest-timeout>=2.3",
 ]
+
+[project.urls]
+Homepage = "https://github.com/singhvedant/screener-ai-tool"
+Repository = "https://github.com/singhvedant/screener-ai-tool"
+Issues = "https://github.com/singhvedant/screener-ai-tool/issues"
 
 [project.scripts]
 screener = "screener_ai.cli:app"
